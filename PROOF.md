@@ -106,7 +106,7 @@ since $s\ge3/4$. Thus $z>0$. If $\alpha\ge1/5$ then $vs\ge3\sqrt{6/5}/8>2/5\ge T
 
 Put $L=-\alpha/r$. If $z\le L$ then (3) is strictly positive since $z<0$, $w\le T<r$ and $|b|<s$. The same holds on exchanging the two points. On $[L,T]$ put
 $$
- f(z)=\min\{(\alpha+rz)/s,\ (T^2-uz)/v\}.
+ f(z)=\min\lbrace (\alpha+rz)/s,\ (T^2-uz)/v\rbrace.
 $$
 The increasing first and nonincreasing second lines intersect at $E\in(u,T)$. At $u$ the second equals $v$ and the first is smaller by (4). At $T$ the first is at least $s$ since $\alpha+rT-s^2=(r-T)(r+2T)$, and the second is at most $v<s$. Thus $0\le f(z)\le f(E)\le v<s$, and $\alpha+E^2-f(E)^2>0$.
 
@@ -114,7 +114,7 @@ Write $t_0=\min(|t|,f(z))$, $b_0=\min(|b|,f(w))$. By (1) and the side condition,
 $$
  |t||b|-t_0 b_0=(|t|-t_0)|b|+t_0(|b|-b_0)\le d_x+d_y .
 $$
-So $G\ge\alpha+zw-f(z)f(w)$. The latter is separately affine on each rectangle with grid $\{L,E,T\}^2$. It is a convex combination of its corner values. At a corner involving $L$ it is at least $\alpha+LT=\alpha(1-T/r)>0$ since $f(L)=0$. Every remaining corner gives at least $\alpha+E^2-f(E)^2>0$.
+So $G\ge\alpha+zw-f(z)f(w)$. The latter is separately affine on each rectangle with grid $\lbrace L,E,T\rbrace^2$. It is a convex combination of its corner values. At a corner involving $L$ it is at least $\alpha+LT=\alpha(1-T/r)>0$ since $f(L)=0$. Every remaining corner gives at least $\alpha+E^2-f(E)^2>0$.
 
 Thus in both regimes there is no pair with $G\le0$ in the closed core. Relax $z\le T$ to $z\le T+\delta$. In the second regime also relax $uz+v|t|\le T^2$ to $uz+v|t|\le T^2+\delta$. For some $\delta>0$ strictness persists, since otherwise bad pairs for a sequence of relaxations tending to zero would limit to a bad pair in the original closed core. All cut boundaries are retained.
 
@@ -149,7 +149,7 @@ For a label use its finite signed generator list from Section 2. For each subset
 
 It suffices, for each of these finitely many $W$, to avoid rotations $R$ for which both $U\cap RW$ and $V\cap(RW)^\perp$ are nonempty. The bad rotations form a closed set by compactness. We show they have empty interior.
 
-Let $L=\operatorname{span}U$. If $\dim L+\dim W\le6$, an arbitrarily small change of $R$ makes $L\cap RW=\{0\}$. If the sum exceeds six, an arbitrarily small change makes $L+RW=\mathbb R^6$, an open condition. For both statements, whenever the intersection dimension exceeds the minimum, rotate a shared unit direction slightly toward a unit vector perpendicular to the sum, fixing the rest of $RW$ perpendicular to the shared direction. This reduces the intersection by one. Repetition achieves the stated position.
+Let $L$ be the linear span of $U$. If $\dim L+\dim W\le6$, an arbitrarily small change of $R$ makes $L\cap RW=\lbrace 0\rbrace$. If the sum exceeds six, an arbitrarily small change makes $L+RW=\mathbb R^6$, an open condition. For both statements, whenever the intersection dimension exceeds the minimum, rotate a shared unit direction slightly toward a unit vector perpendicular to the sum, fixing the rest of $RW$ perpendicular to the shared direction. This reduces the intersection by one. Repetition achieves the stated position.
 
 In the latter position either $U\cap RW$ is empty or choose $u$ there. Take a basis $u_1,\ldots,u_k$ of $L$ from $U$. Change $R$ slightly so that $RW$ now contains the direction of $u+\epsilon\sum u_i$ for small positive $\epsilon$, keeping $L+RW=\mathbb R^6$. Any $v\in V\cap(RW)^\perp$ would have to be perpendicular to every $u_i$, since all summands have nonnegative inner product with $v$. It would annihilate both $L$ and $RW$ and hence be zero, impossible. Thus the good rotations for each $W$ are open dense. Their finite intersection is nonempty. Fix such a rotation and call the resulting cones $C_i$.
 

@@ -15,13 +15,11 @@ For every bounded set of positive diameter in real Euclidean space, we prove the
 
 ## The statement
 
-Write $b(d)$ for the least integer that works for all bounded sets $S\subseteq\mathbb R^d$ with $D=\operatorname{diam}(S)>0$. For each row above, with new count $n$, there exists a coloring $c:\mathbb R^d\to\{0,\ldots,n-1\}$ satisfying
+The Borsuk number $b(d)$ is the least integer $n$ such that every bounded set of positive diameter in $\mathbb R^d$ can be partitioned into at most $n$ sets of strictly smaller diameter.
 
-$$
-\operatorname{diam}\{x\in S:c(x)=i\}<D \quad\text{for every } i.
-$$
+For each row of the table, let $n$ be the bound in **This work**. For every bounded set $S\subseteq\mathbb R^d$ of positive diameter $D$, there is a coloring of $\mathbb R^d$ with colors $0,\ldots,n-1$ such that **each color class restricted to $S$ has diameter strictly less than $D$**.
 
-Discard empty fibers to obtain a partition. Diameter is a supremum. The set can be infinite, nonclosed and nonspherical. For each row there is also a single $\eta\in(0,1)$, independent of $S$, for which every fiber can have diameter strictly below $(1-\eta)D$. The proof gives no numerical value for $\eta$.
+Discard empty color classes to obtain a partition. Diameter is a supremum. The set can be infinite, nonclosed and nonspherical. For each row there is also a single $\eta\in(0,1)$, independent of $S$, for which every class can have diameter strictly below $(1-\eta)D$. The proof gives no numerical value for $\eta$.
 
 The four numerical conclusions are checked together in [Audit.lean](Audit.lean).
 
