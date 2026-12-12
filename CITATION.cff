@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify the commit used for verification."
+type: software
+title: "Two contacts and Borsuk upper bounds in dimensions five through eight"
+authors:
+  - name: "NerimoZ"
+    website: "https://github.com/NerimoZ"
+repository-code: "https://github.com/NerimoZ/borsuk-two-contacts"
+date-released: 2026-12-13
+keywords:
+  - Borsuk number
+  - discrete geometry
+  - diameter partition
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "NerimoZ"
+  title: "Two contacts and Borsuk upper bounds in dimensions five through eight"
+  year: 2026
+  month: 12
+  notes: "Research preprint with Lean 4 formalization"
+  url: "https://github.com/NerimoZ/borsuk-two-contacts/blob/main/two-contacts.pdf"

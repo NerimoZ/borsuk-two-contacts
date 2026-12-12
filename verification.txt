@@ -1,0 +1,95 @@
+Two-contact Borsuk source verification
+Python 3.12.10
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+6caaee842e9495688c1567e78c0e68dbb96942aa
+Mathlib manifest revision c44e0c8ee63ca166450922a373c7409c5d26b00b
+381ab15124b9616c3bf9d449c448b05b19c91af5b7f081f94194845266883750 Borsuk47.lean
+ba6bd9ddf1ab8a9d6309f82d5ccf69ee6f6418f37bc99ed36c7865833302bb7a Audit.lean
+eab75fa8cababd224aba9d1d6e49373614f3423449a2ea5d1537f4f391f0f0d9 Replay.lean
+c8e568cdfbb888b2d97ea9e74afa7d9c06f91caf1ed4f2333df1fac8a6003800 lakefile.lean
+266f0499e3b576e499ba16b0ce39db8e1be17d6dab90a07ab5655457aec8a9d6 lake-manifest.json
+f28855f24b5253d7e8949f38027066a06cdde238520086d421ba7ad24c27a691 lean-toolchain
+1f2d2fcf873c54af385104ee68f28dc49ae7cc5bddc3e00e934164b70e58ba01 verify.py
+6c8ba1e86ef80bcb076168271dba8d091386ffe0044586846b5db52bffe71ae1 verify_contacts.py
+6756cbd8582e15af1d674f0906e789f6b8754dc3839565c233a55a9d9bf4c6ec verify_audit47.py
+Source checks passed with 18 Mathlib imports.
+1/4 Compiling Borsuk47.lean at trust level zero.
+2/4 Replaying all declarations in Lean's kernel.
+Read 655 constants including 450 theorem declarations.
+Checked 278 local declarations on the path from Borsuk47.b5_le_11.
+Checked 278 local declarations on the path from Borsuk47.b6_le_19.
+Checked 278 local declarations on the path from Borsuk47.b7_le_35.
+Checked 353 local declarations on the path from Borsuk47.b8_le_47.
+Checked 393 local declarations on the path from Borsuk47.b8_via_N.
+Axioms used across the whole module #[propext, Quot.sound, Classical.choice]
+Kernel replay and module-wide axiom check passed.
+3/4 Type-checking explicit statements and printing dependencies.
+'Borsuk47.four_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.borsuk8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.borsuk4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.borsuk5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.borsuk6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.borsuk7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Frame.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Tight.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.fromFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.fromDiameterPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Six.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Six.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.avoid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.contact46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.contact_orthants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.uniform47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.uniform4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.uniform5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.uniform6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.uniform7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.SphereCover.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.SphereCover.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.SphereCover.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Tight.any_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Fan.avoid_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.N_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b8_le_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b8_via_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b4_le_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b5_le_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b6_le_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b7_le_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.b_le_N_add_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.contact_N_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.N6_le_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.SphereCover.min_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.SphereCover.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.SphereCover.two_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.quartic_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.side_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.no_large_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.gap_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Frame.exact_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.Tight.axial_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.threshold_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.side_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.RayCheck.totals' depends on axioms: [propext]
+'Borsuk47.RayCheck.tests' depends on axioms: [propext]
+'Borsuk47.RayCheck.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.RayCheck.all_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.GridCheck.grid' depends on axioms: [propext]
+'Borsuk47.GridCheck.squared_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borsuk47.GridCheck.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 54 named dependency reports.
+4/4 Running two supplementary exact arithmetic checks.
+P 1/8 1/5 81/64 621/160 6057/1600 171/125 144/625
+P 1/5 1/3 144/625 16/125 532/225 1096/135 484/81
+All strict scalar comparisons passed.
+signed axis: 27 rays, 729 ordered pairs, min 0
+even sign word: 51 rays, 2601 ordered pairs, min 0
+All sign and minimum chambers passed. 44 labels, 47 total classes.
+256 rational radical intervals, smallest final squared slack 6121277521/21743271936
+36 symbolic rational identities passed.
+12 axis labels with 27 generators each. Dot-product histogram [(0, 120), (1, 4092), (2, 504), (3, 1920), (5, 1920), (9, 192)]
+32 word labels with 51 generators each. Dot-product histogram [(0, 13440), (1, 7680), (2, 24480), (3, 15360), (4, 11520), (5, 3840), (6, 192), (7, 1920), (8, 3840), (9, 960)]
+1376 nonzero sign/minimum chambers, 91980 ordered pairs, 13560 zero dots.
+Passed the supplementary checks for 47.
+PASS. Rebuild, replay, interface checks and supplementary checks completed.

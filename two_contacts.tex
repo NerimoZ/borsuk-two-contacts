@@ -1,0 +1,686 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,lmodern}
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\special{papersize=210mm,297mm}
+\setlength{\textwidth}{462pt}
+\setlength{\textheight}{687pt}
+\setlength{\oddsidemargin}{-4pt}
+\setlength{\topmargin}{-28pt}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\pagestyle{empty}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\hd}[1]{\par\vspace{6pt}{\noindent\bfseries\Large #1\par}\vspace{4pt}}
+\newcommand{\subhd}[1]{\par\vspace{3pt}{\noindent\bfseries\large #1\par}}
+\newcommand{\proofend}{\hfill\mbox{\fbox{\rule{0pt}{1pt}\rule{1pt}{0pt}}}}
+\usepackage[T1]{fontenc}
+\pagestyle{plain}
+\renewcommand{\sfdefault}{lmr}
+\DeclareFontFamily{T1}{lmr}{}
+\DeclareFontFamily{T1}{lmtt}{}
+\DeclareFontShape{T1}{lmr}{m}{n}{<->ec-lmr10}{}
+\DeclareFontShape{T1}{lmr}{b}{n}{<->ec-lmbx10}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\DeclareFontShape{T1}{lmtt}{m}{n}{<->ec-lmtt10}{}
+\DeclareMathSizes{12}{10.95}{8}{6}\DeclareMathSizes{14.4}{10.95}{8}{6}\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10.95}{8}{6}
+\DeclareMathSizes{9}{10.95}{8}{6}
+\usepackage{xcolor,pict2e,hyperref}
+\definecolor{ink}{HTML}{193852}
+\definecolor{accent}{HTML}{006C68}
+\definecolor{rulegray}{HTML}{A8C4C6}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,
+pdftitle={Two contacts and Borsuk upper bounds in dimensions five through eight},
+pdfauthor={NerimoZ},pdfsubject={Discrete geometry. Research preprint with Lean 4 proofs.}}
+\makeatletter
+\def\ps@review{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\color{accent}\footnotesize\bfseries DISCRETE GEOMETRY\quad / \quad BORSUK'S PROBLEM\hfil\color{ink}13 DECEMBER 2026}\vskip5pt\color{rulegray}\hrule height .5pt}}%
+\def\@oddfoot{\vbox{\color{rulegray}\hrule height .5pt\vskip5pt\hbox to\textwidth{\color{ink}\footnotesize NerimoZ\quad / \quad Two contacts of a minimum enclosing ball\hfil\color{accent}\bfseries\thepage}}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\setlength{\footskip}{26pt}
+\pagestyle{review}
+\renewcommand{\hd}[1]{\par\vspace{6pt}{\noindent\color{ink}\bfseries\Large #1\par}\vspace{4pt}}
+\renewcommand{\subhd}[1]{\par\vspace{3pt}{\noindent\color{accent}\bfseries\large #1\par}}
+\newcommand{\partpage}[1]{\newpage\pdfbookmark[1]{#1}{pg\thepage}}
+\begin{document}
+\pdfbookmark[1]{The four upper bounds}{first}
+{\color{ink}\bfseries\huge Two contacts and Borsuk upper bounds\par}
+{\color{ink}\Large in dimensions five through eight\par}
+\vspace{5pt}
+\href{https://github.com/NerimoZ}{NerimoZ}\hfill Research preprint \quad / \quad Lean 4 formalization
+
+\subhd{Abstract}
+Let $b(d)$ denote the least number of parts of strictly smaller diameter sufficient
+for every bounded subset of $\R^d$ of positive diameter. We prove
+\[
+ \boxed{\quad b(5)\le 11,\qquad b(6)\le 19,\qquad b(7)\le 35,\qquad b(8)\le 47.\quad}
+\]
+Except in the antipodal case, the center of the minimum enclosing ball and two of its contacts determine a plane. Three caps with
+normals in this plane reduce the remaining problem to a spherical cover in codimension two.
+When the contacts realize the diameter, the strict inequality can fail at the
+limiting cuts. A simultaneous rotation of the cover and two tilted caps resolve
+this case. The proof includes infinite sets whose diameter is never attained.
+
+\subhd{Theorem and counts}
+Let $N_m$ be the least number of closed subsets covering the unit sphere
+$S^{m-1}\subset\R^m$ such that any two vectors in a common subset have
+nonnegative inner product. We call these subsets \emph{nonobtuse cells}. Then
+\[
+ b(d)\le N_{d-2}+3\qquad(4\le d\le8).
+\]
+For every $d\ge4$, if two points of the closure lie on the minimum enclosing
+sphere and realize the diameter, $N_{d-2}+2$ parts suffice for that set.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.33}
+\begin{tabular}{crlrr}
+\hline
+$d$ & Earlier bound & Horizontal cover & General & Contact pair at diameter\\ \hline
+5 & 12 [2] & 8 orthants & $\mathbf{11}$ & 10\\
+6 & 28 [3] & 16 orthants & $\mathbf{19}$ & 18\\
+7 & 45 [2] & 32 orthants & $\mathbf{35}$ & 34\\
+8 & 86 [4] & 44 parity cells & $\mathbf{47}$ & 46\\ \hline
+\end{tabular}
+\end{center}
+The table compares upper bounds from the cited works. We claim neither
+optimality nor priority. For $d=4$ orthants give seven, weaker than
+the known six [1, 2]. The question whether $b(8)=9$ remains open here.
+
+\subhd{How to read the proof}
+Sections 1--4 give the reduction for cells admitting finite generators.
+Sections 5--6 supply those generators and prove a uniform positive diameter
+gap for each fixed dimension and count. Appendix A removes the generator
+hypothesis. Appendix B connects the statements to Lean. The last page
+compares the four bounds with earlier constructions.
+
+\smallskip
+{\small\href{https://github.com/NerimoZ/borsuk-two-contacts}{github.com/NerimoZ/borsuk-two-contacts}
+\hfill Source, verification log and referee guide}
+\partpage{1. Projection and contacts}
+\hd{1 \quad The two-dimensional projection}
+Take the compact closure $K$ and normalize its minimum ball to have center zero and
+radius one. Call the points of $K$ on its sphere \emph{contacts}. Write
+\[
+ D^2=\operatorname{diam}(K)^2=2+2\alpha,\qquad T^2=(1-\alpha)/2,\qquad
+ d_x=(1-\norm{x}^2)/2.
+\]
+The origin belongs to the convex hull of the contacts. Otherwise strict separation
+would give a small translation of the center reducing all contact distances, uniformly
+also on a neighborhood of the contacts. The compact complement has slack.
+By Carath\'eodory's theorem, at most $d+1$ contacts average to zero with positive
+weights. Dotting with one of largest weight $\lambda$ gives a weighted mean
+$-\lambda/(1-\lambda)\le-1/d$ against the others. Thus we may take contacts $p,q$
+with $p\cdot q=-a$ and $1/d\le a\le\alpha$. Prefer a pair realizing $D$ if possible.
+
+If $\alpha=1$, a diameter pair must be antipodal unit vectors. Give each point
+all maximizing labels among the $d+1$ scores $0,x_1,\ldots,x_d$. A shared label
+on antipodes would make every score zero. These compact classes suffice.
+Henceforth $\alpha<1$.
+
+Set $r^2=(1-a)/2$, $s^2=(1+a)/2$, taking all square roots nonnegative. Write
+$p=(r,s,0)$, $q=(r,-s,0)$, $x=(z,t,X)$ and $y=(w,b,Y)$, with $X,Y\in\R^{d-2}$.
+Distances to $p,q$ and expansion of the squared distance give
+\begin{align}
+ s|t|&\le\alpha+rz+d_x, \tag{1}\\
+ (D^2-\norm{x-y}^2)/2&\ge G+X\cdot Y,\quad
+ G=\alpha+d_x+d_y+zw-|t|\,|b|. \tag{2}
+\end{align}
+A cap of $K$ cut by $n\cdot x\ge h>T$ with $\norm n=1$ lies in the ball of radius
+$\sqrt{1-h^2}$ about $hn$ if nonempty, since $\norm{x-hn}^2\le1-h^2$. Its diameter is at most $2\sqrt{1-h^2}<2\sqrt{1-T^2}=D$.
+
+The dimension restriction enters only in Section 2. There $s^2\ge9/16$,
+$r^2\le7/16$ and $3s^2-1-2\alpha\ge1/48$ for $\alpha\le1/3$.
+At $a=1/9,\alpha=1/3$ the last expression is zero, so that strict estimate
+does not extend unchanged to $d=9$. Sections 3 and 4 require only $a=\alpha>0$.
+
+\subhd{Counting labels}
+For $m=d-2$ we have $N_m\ge m+1$. Let $\mathbf1$ denote the all-ones vector. The vectors $-\mathbf1$ and
+$(m+1)e_i-\mathbf1$, $1\le i\le m$, have pairwise negative inner products and
+can be normalized. Thus the $d+1$ labels in the antipodal case fit even the
+two-cap budget. For $\alpha<1$ the contact vectors are linearly independent.
+
+\begin{center}
+\begin{minipage}{.39\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(166,158)(-80,-79)
+\color{rulegray}
+\put(-74,0){\vector(1,0){150}}\put(0,-73){\vector(0,1){146}}
+\color{ink}
+\put(0,0){\circle{130}}
+\put(0,0){\line(3,4){39}}\put(0,0){\line(3,-4){39}}
+\put(39,52){\circle*{4}}\put(39,-52){\circle*{4}}
+\put(44,54){$p$}\put(44,-60){$q$}
+\put(72,5){$z$}\put(-10,69){$t$}
+\put(-10,-12){$0$}
+\color{accent}\linethickness{1pt}
+\put(32.5,-56.29){\line(0,1){112.58}}
+\put(-56.29,32.5){\line(1,0){112.58}}
+\put(-56.29,-32.5){\line(1,0){112.58}}
+\put(-43,10){\small core}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}
+{\small\textbf{Figure 1.} Projection onto the contact plane for
+$a=7/25$ and $\alpha=1/2$. Here $r=3/5$, $s=4/5$ and $T=1/2$.
+The circle bounds the projection of the enclosing ball. The three preliminary
+cuts are $z=T$ and $t=\pm T$. The core also obeys the inequalities from both
+contacts. Section 2 moves the cuts slightly outward so each cap is strictly
+short.}
+\end{minipage}
+\end{center}
+\partpage{2. Three caps}
+\hd{2 \quad Three caps when the contact pair is shorter}
+Suppose $a<\alpha$, so $r>T$. Impose $z\le T$ and two more closed cuts. We
+will prove $G>0$ throughout this core and then relax all three cuts. From (1),
+\[
+ G\ \ge\ (s-|b|)|t|+z(w-r)+d_y. \tag{3}
+\]
+If $\alpha>1/3$, impose $|t|\le T$. Then $T<s$ and $T^2<\alpha$. When $zw\ge0$,
+$G\ge\alpha-T^2>0$. Otherwise exchange the points to put $z<0<w$. Now
+$z(w-r)>0$ since $w\le T<r$, and (3) gives the desired sign.
+
+\subhd{The choice of side caps for $1/8\le\alpha\le1/3$}
+Put $u=\sqrt{1-3\alpha}/2$ and $v=\sqrt{1+\alpha}/2$. Then $u^2+v^2=T^2$ and
+$v^2-u^2=\alpha$. We claim $sv-ru>\alpha$. For $4\le d\le8$,
+$a\ge1/d\ge1/8$. At fixed $\alpha$, $s$ strictly increases and $r$ decreases with $a$.
+Since $v>0$ and $u\ge0$, $sv-ru$ strictly increases. It suffices to test $a=1/8$.
+The inequality there reads $3\sqrt{1+\alpha}-\sqrt{7(1-3\alpha)}>8\alpha$.
+
+The term $3\sqrt{1+\alpha}-8\alpha$ is positive since $9(9/8)>64/9$.
+Squaring gives $1+15\alpha+32\alpha^2>24\alpha\sqrt{1+\alpha}$.
+Both sides are positive. Subtracting their squares gives
+\[
+ P(\alpha)=1+30\alpha-287\alpha^2+384\alpha^3+1024\alpha^4.
+\]
+The coefficients of $(1+x)^4P((B+Cx)/(1+x))$ are as follows.
+\[
+\begin{array}{c|rrrrr}
+ [B,C]& 1&x&x^2&x^3&x^4\\\hline
+ [1/8,1/5]&81/64&621/160&6057/1600&171/125&144/625\\
+ {[1/5,1/3]}&144/625&16/125&532/225&1096/135&484/81
+\end{array}
+\]
+All are positive. The leading coefficients cover the right endpoints.
+
+Impose $uz+v|t|\le T^2$. Then $|t|<s$. Otherwise (1) and
+$2d_x\le1-z^2-t^2$ give $2rz\ge3s^2-1-2\alpha+z^2\ge1/48+z^2$.
+Thus $z>0$. If $\alpha\ge1/5$, then $vs\ge3\sqrt{1.2}/8>.4\ge T^2$.
+If $\alpha<1/5$, then $2rz>.2875$ and $r^2\le7/16$, so $z>.21$, $u>.31$,
+$vs>.397$ and $uz+vs>7/16\ge T^2$. Each case violates the side cut.
+
+\subhd{Clipping in the core}
+For $z<0$ use (3) and $w\le T<r$ to get $G>0$. For $z,w\ge0$ put
+\[
+ f(z)=\min\big\{(\alpha+rz)/s,\ (T^2-uz)/v\big\}.
+\]
+At $u$ the first line is strictly below $v$ and the second equals $v$.
+At $T$ the first is at least $s$, since $\alpha+rT-s^2=(r-T)(r+2T)$,
+and the second is at most $v<s$. The lines meet at $E\in(u,T)$, with $f(E)\le v$.
+Set $t_0=\min(|t|,f(z))$ and $b_0=\min(|b|,f(w))$. Only the first line can be exceeded, by at most $d_x/s$ or $d_y/s$ respectively. Since $|t|,|b|<s$,
+\[
+ |t||b|-t_0b_0=(|t|-t_0)|b|+t_0(|b|-b_0)\le d_x+d_y.
+\]
+Thus $G\ge\alpha+zw-f(z)f(w)$. This expression is separately affine on each
+rectangle of the grid $\{0,E,T\}^2$. At a vertex involving zero it is at least
+$\alpha(1-v/s)>0$. At every other vertex it is at least
+$\alpha+E^2-v^2=E^2-u^2>0$.
+
+By compactness of pairs, increasing all three thresholds by the same sufficiently
+small $\delta>0$ preserves $G>0$. The complementary closed caps have normalized
+heights above $T$, since the side normals have length $1$ or $T$ respectively.
+Use the $N_{d-2}$ horizontal cones in the core. Equation (2) proves strictness. \proofend
+\partpage{3. Equality and simultaneous rotation}
+\hd{3 \quad Equality when two contacts realize the diameter}
+Now $a=\alpha$, $T=r$, $s^2=\alpha+r^2$ and $D=2s$. Every $x\in K$ satisfies
+\[
+ (z-r)^2+(s+|t|)^2+\norm X^2\le4s^2. \tag{4}
+\]
+Thus $|t|\le s$, with equality only at $p,q$. Also $z\ge z_0=r-\sqrt3\,s$,
+with equality only at $x_0=(z_0,0,0)$, which may be absent from $K$.
+
+\subhd{The only possible equality below the cut}
+Take $x,y\in K\setminus\{p,q\}$ with $z,w\le r$. Then $G\ge0$. Equality requires,
+up to exchanging the points,
+\[
+ \underbrace{t=0,\quad z\le-\alpha/r,\quad d_x=-\alpha-rz}_{\text{low family}},
+ \qquad
+ \underbrace{w=r,\quad d_y=0}_{\text{high family}}. \tag{5}
+\]
+Indeed if $z\le-\alpha/r$ the lower bound in (3) is now nonnegative.
+Since $z<0$ and $s>|b|$, equality requires $w=r$, $t=0$ and $d_y=0$.
+Substitution in $G=0$ gives the stated $d_x$. The same applies with $x,y$
+interchanged.
+
+On $[-\alpha/r,r]$ use $f(z)=(\alpha+rz)/s\in[0,s]$. Truncating the two
+factors as in Section 2 gives
+\[
+ G\ge\alpha+zw-f(z)f(w)=\alpha(r-z)(r-w)/s^2.
+\]
+For equality suppose $w=r$. Then $G=sf(z)+d_x+d_y-|t|\,|b|$ is at least
+$(s-|b|)|t|+d_y$. Equality at zero forces $t=0$, $d_y=0$ and
+$sf(z)+d_x=0$. This again implies (5).
+
+For every cross pair of the two families in (5), the left side of (2) equals
+$X\cdot Y$ exactly. The diameter condition makes all these products nonnegative.
+Consider the sets $U,V$ of directions obtained by normalizing the nonzero
+horizontal vectors of the respective families.
+
+\subhd{An elementary simultaneous rotation}
+Take the closures of $U,V$ on the unit sphere, preserving cross nonnegativity.
+For each horizontal cell use a finite list of generators in that cell, so that each
+point in its cone is a nonnegative combination of the list. The generator argument in
+Section 6 supplies this property for the stated counts. If two orthogonal
+directions share a label, span the generators with positive coefficients in the
+first direction to get $W$. Each has nonnegative product with the second direction,
+so the second direction lies in $W^\perp$. Only finitely many $W$ occur.
+
+For fixed $W$ require $U\cap RW=\varnothing$ or $V\cap(RW)^\perp=\varnothing$.
+This is open by compactness. Treat the requirements in sequence. Among rotations
+satisfying the earlier ones, minimize $\dim(L\cap RW)$ for $L=\operatorname{span}U$.
+If $u\in U\cap RW$, choose a basis $u_1,\ldots,u_k$ of $L$ from $U$. Rotate
+slightly within $L$ toward $u+\epsilon\sum u_j$, fixing $L^\perp$, so the new $RW$
+contains a positive combination of $u$ and the basis sum. This preserves the
+minimum and all earlier requirements.
+
+Any $v\in V\cap(RW)^\perp$ must now annihilate the entire basis by cross
+nonnegativity. Thus $v$ is perpendicular to both $L$ and $RW$. Rotate a shared
+unit vector of $L$ and $RW$ slightly toward $v$, fixing its orthogonal complement
+in $RW$. A vector in the new intersection must have zero coefficient in the rotated
+direction, since its $v$ component vanishes. The dimension drops by one, a
+contradiction. This proves the next requirement. The same induction permits
+different closed direction sets for different subspaces. \proofend
+
+The appendix treats arbitrary closed cells without assuming finite generation.
+\partpage{4. Two tilted caps}
+\hd{4 \quad Two tilted caps and the zero vector}
+Fix the transformed cells given by Section 3 for (5), and take their closed cones
+$C_i$ including zero. A low point has distance $2s$ to both $p$ and $q$ since
+$t=0$ and $d_x=-\alpha-rz$. Thus $X=0$ on the low family is possible only at $x_0$,
+by (4) and $z<0$. On the high family $Y=0$ would imply $y=p$ or $q$.
+We will remove both contacts by the caps.
+
+\subhd{If $x_0$ is absent}
+Take $\varepsilon>0$ small and use the two caps
+\[
+ z\pm\varepsilon t\ge r(1+2\varepsilon^2).
+\]
+Each has normalized height greater than $r$. Each of $p,q$ lies strictly in one of
+the caps. In the closed core, defined by reversing both weak
+inequalities, use the cones $C_i$ on the horizontal component.
+
+For $z,w\le r$, a diameter pair in one cone would satisfy (5) with $X\cdot Y=0$.
+Both horizontal vectors are nonzero, contradicting the rotation lemma. If arbitrarily
+small $\varepsilon$ allowed a diameter pair in one cone with $w>r$, take a
+convergent subsequence in a fixed cone and let $\varepsilon$ tend to zero. We have
+$w\to r$ and $|b|\le2r\varepsilon\to0$, and the other limiting height is at most
+$r$. Neither limiting point can be $p$ or $q$. For the second point this follows
+from $b\to0$, and for the first it follows from $G=\alpha+r^2+d_y>0$ in that
+case. Equation (5) and the rotation again give a contradiction. Thus for some
+fixed $\varepsilon$ all the compact classes have diameter strictly less than $D$.
+
+\subhd{If $x_0$ is present}
+Choose a nonempty first cell and a unit vector $k$ with $k\cdot X\ge c\norm X$
+on $C_1$ for some $c>0$. Indeed the open hemispheres centered at points of the cell
+cover it. Normalize the sum of the centers from a finite subcover and use
+nonobtuseness and compactness. Now take the caps
+\[
+ z+\varepsilon(\pm t+k\cdot X)\ge r(1+2\varepsilon^2).
+\]
+Their normalized heights exceed $r$ since the normal length is
+$\sqrt{1+2\varepsilon^2}$. They again contain the two contacts strictly for small
+$\varepsilon$. In the closed remaining region the argument for $z,w\le r$ is as
+before, except for the possible low point $x_0$.
+
+For $w\ge r$ the diameter inequality with $x_0$ gives $d_y+z_0(w-r)\ge0$.
+Consequently
+\[
+ G\ge(s-|b|)|t|+(z-z_0)(w-r)+d_y+z_0(w-r)\ge0.
+\]
+If $w>r$, equality requires $x=x_0$ and $d_y+z_0(w-r)=0$. Combining the cases,
+the only possible diameter pair in a cone has $x=x_0$, $w\ge r$ and
+$d_y+z_0(w-r)=0$, up to order.
+
+In the first cone this is impossible for sufficiently small $\varepsilon$.
+Otherwise along a sequence tending to zero we have $w\to r$ and
+$|b|+k\cdot Y\le2r\varepsilon$, so $b,Y\to0$. The equality forces $d_y\to0$,
+contradicting $r<1$. Fix such an $\varepsilon$. Enlarge this first compact class
+within the remaining region by all points with $\norm X\le\delta$ for sufficiently
+small $\delta>0$. Strictness persists by nested compactness since the first class
+already contains every point there with $X=0$. In each other cone retain only
+$\norm X\ge\delta$, excluding $x_0$. This completes the closed cover in all cases.
+Assign each point to its first available class and restrict to the original set. \proofend
+\partpage{5. The parity cover}
+\hd{5 \quad A 44-cell cover of $S^5$}
+Use the 12 signed coordinate axes and the 32 sign words of even parity as labels,
+as in the configuration of [2, Proposition 5.2]. Here the assignment depends on
+the parity of the input signs. Write
+\[
+ X_j=|x_j|,\qquad a=\min_j X_j,\qquad B_i=\sum_{j\ne i} X_j .
+\]
+Allow either sign at a zero. Even parity means an even number of minus signs.
+
+\textbf{Even input.} Allow the signed axis with the sign of $x_i$ if $X_i\ge B_i$.
+If $X_i\le B_i$ for every $i$, allow the actual sign word.
+
+\textbf{Odd input.} Allow the signed axis with the sign of $x_i$ if $X_i\ge B_i-3a$.
+If $X_i\le B_i-3a$ for every $i$, allow the even word obtained by reversing
+the sign at any minimum coordinate.
+
+Every vector is covered. Each label gives a closed set by taking a finite union over
+weak sign constraints and minimum positions. For a second vector put
+$Y_j=|y_j|$ and $b=\min_j Y_j$.
+
+\subhd{Vectors sharing a signed axis}
+For either rule $X_i\ge X_j$ for all $j\ne i$ at an allowed axis, since
+$B_i-X_j\ge4a$. If $x$ is even, $\sum_{j\ne i}X_jY_j\le B_iY_i\le X_iY_i$.
+The argument is symmetric if $y$ is even.
+
+If both are odd, at least one of the five remaining signs agrees because the number
+of differences is even. Put $L=\sum_{j\ne i}(X_j-a)$ and $M=\sum_{j\ne i}(Y_j-b)$.
+Then $X_i\ge2a+L$ and $Y_i\ge2b+M$. The possible loss from the other positions
+is bounded by
+\[
+ \sum_{j\ne i}X_jY_j-2ab\le3ab+aM+bL+LM\le(2a+L)(2b+M).
+\]
+The inner product is therefore nonnegative.
+
+\subhd{Vectors sharing an even sign word}
+If neither sign pattern changed, or both changed at the same position, all
+coordinate products are nonnegative. If only $y$ flipped position $k$, the inner
+product is at least $b(B_k-X_k)\ge0$ by the even rule for $x$.
+
+If $x$ flipped $j$ and $y$ flipped $k\ne j$, use
+$X_lY_l\ge bX_l+aY_l-ab$ for the four other positions. We get
+\begin{align*}
+ x\cdot y
+ &=-aY_j-bX_k+\sum_{l\notin\{j,k\}}X_lY_l\\
+ &\ge b\Big(\sum_{l\ne k}X_l-X_k-3a\Big)
+      +a\Big(\sum_{l\ne j}Y_l-Y_j-3b\Big)\ge0.
+\end{align*}
+This handles zero minima and proves $N_6\le44$. \proofend
+
+\subhd{A tie in the assignment}
+For $x=(-1,2,1,1,1,1)$ we have $a=1$ and $X_2=B_2-3a=2$.
+The positive second axis is allowed. The word rule also applies, and each of
+the five minimum positions may be flipped. The closed cover keeps all six
+possibilities until the final assignment. One of the five words is the all-positive
+word, which is also allowed for $y=(2,-1,1,1,1,1)$. Here $x\cdot y=0$.
+This illustrates why the equality analysis in Section 3 is needed.
+
+\partpage{6. Generators and strictness}
+\hd{6 \quad Finite generators and strictness}
+Orthants use their signed axes. For the 44 labels, restore each allowed sign
+pattern on the following generators. An axis $i$ uses $e_i,e_i+e_j$ for $j\ne i$
+and, for an odd pattern, also $\mathbf1+e_i$. Indeed subtract $a(\mathbf1+e_i)$ in
+the odd case and use ordinary dominance on what remains.
+
+A nonnegative vector with twice its maximum at most its sum is generated by pairs
+$e_i+e_j$ with $i\ne j$. For a nonzero vector normalize its sum to two.
+The vertices of this slice of the unit cube are binary, since two fractional
+entries can be varied oppositely and one alone cannot sum with integers to two.
+This proves the even word case. For an odd word with minimum at $k$, put
+$Z=X-a\mathbf1$. Then $Z_k=0$. At most one index has positive excess
+$d=2Z_i-\sum Z_j$, and $d\le a$. Removing $d e_i$ leaves a balanced vector generated by pairs avoiding $k$.
+Use $d(\mathbf1+e_i)+(a-d)\mathbf1$ for the removed part and the minimum,
+taking $d=0$ if there was no excess. All indicated vectors obey the label tests.
+
+\subhd{Constructing generators from weak inequalities}
+The formal proof also gives a general way to obtain a finite list. Start with the
+signed coordinate units, which generate the full space. Suppose a cone is generated
+by a finite list $G$ and we impose the cut $f(x)\ge0$ for a linear functional $f$.
+Keep $P=\{p\in G:f(p)\ge0\}$. For each $p\in P$ and $q\in G\setminus P$ add the ray
+\[
+ f(p)q-f(q)p .
+\]
+These vectors are in the original cone and meet the cut. Conversely write a point
+$x$ in the cut as $p'+q'$, using the two groups of generators separately. If $q'=0$
+we are done. Otherwise $f(q')<0$, so $f(p')>0$, and
+\[
+ f(p')x=f(x)p'+\big(f(p')q'-f(q')p'\big).
+\]
+The bracket is a nonnegative combination of the new rays by bilinearity. Divide by
+$f(p')$. Applying this argument to each successive cut gives a finite list for every
+chamber. For a finite union take the union of the lists. We only need a representation
+of every member by rays in its label. Arbitrary combinations across chambers need
+not stay in the label.
+
+\subhd{Returning to the input}
+Every closed class on the compact closure is compact. Its largest pair distance is
+attained if it is nonempty, hence is strictly below the diameter $D$. A finite maximum
+gives a common strict margin. Assign each point to its first available label, restrict
+to the original set, and undo the normalization. This also covers inputs where the
+supremal distance is never attained.
+
+\subhd{A proportional gap for each fixed dimension and count}
+Whenever the strict $n$-part result holds for all bounded inputs, there is an
+$\eta>0$ such that the parts can all have diameter $<(1-\eta)D$. Otherwise choose
+a sequence of diameter-one counterexamples to the respective factors $1-1/j$,
+$j\ge2$. Translate a point of each closure to zero. The compact closures admit a
+Hausdorff-convergent subsequence in the closed unit ball. Its limit has diameter
+one. Partition that limit with a common maximum diameter $q<1$. Assign points
+of nearby sets the label of a limit point within $(1-q)/4$. Each resulting diameter
+is at most $(1+q)/2<1$, contradicting the choice for large $j$. The proof in
+\texttt{uniformize} uses an ultrafilter to obtain the same approximation directly.
+\proofend
+\partpage{A. Arbitrary closed cells}
+\hd{Appendix A \quad Arbitrary closed cells}
+For this appendix only, take an arbitrary closed nonobtuse cover of the horizontal
+unit sphere, and extend each cell to its cone $C_i$ including zero. We prove the
+two-cap assertion when $a=\alpha$ without finite generation. Section 2 already
+applies to these cells. Sections 1--6 already prove the four numerical bounds.
+
+\subhd{One fixed subspace}
+Let $L$ be the span of all low horizontal vectors $X$ from (5). Apply the rotation
+lemma of Section 3 with $W=L$ and, for each label, both direction sets equal to the
+unit section of its cone. Invert the resulting rotation. Thus no rotated cell meets
+both $L$ and $L^\perp$ in nonzero vectors. Keep these cells fixed.
+
+Choose a basis for $L$ among the low vectors and let $v_*$ be its sum, zero for
+the empty basis. Each basis element has nonnegative inner product with each
+high vector $Y$. For a low--high pair with $X,Y\ne0$ in one cell we have
+\[
+ v_*\cdot Y>0. \tag{6}
+\]
+Otherwise $Y$ annihilates the entire basis, contrary to the choice of rotation.
+
+\subhd{How labels change below height zero}
+Use the closed remainder of the two caps
+\[
+ z+\tau(\pm t+k\cdot X)\ge r(1+2\tau^2),
+ \qquad \norm k\le1,\quad \tau>0,\quad 2r\tau<s.
+\]
+Both primary contacts are strictly covered, so $|t|<s$ throughout the remainder.
+Use one common label set on both halves. For $z\ge0$ test $X\in C_i$.
+For $z\le0$ test $X+\lambda z v_*\in C_i$ with $\lambda>0$ small.
+The two tests agree at zero. These halves are defined by height alone, independently
+of the low and high families in (5).
+
+If both heights are nonpositive, then $G>0$ already on $K$ by (3), using
+$w<r$ and $|b|\le s$ when $z<0$, and exchanging the points if necessary.
+When both vanish the inequality follows from Section 3. Thus by compactness
+all such same-label pairs stay strictly short for small $\lambda$, uniformly
+over the cap choices. If both heights are nonnegative, (5) excludes a diameter
+pair in one cell when both are at most $r$. If $w\ge r$, (3) gives $G\ge0$ and
+equality forces $t=0$, contradicting $G\ge\alpha$ at $t=0$.
+
+Only pairs with $z<0\le w$ require work. For a diameter pair with a shared label,
+(2), (3) and $(X+\lambda z v_*)\cdot Y\ge0$ imply
+\[
+ (-z)(r-w)\ \le\ G\ \le\ -\lambda(-z)\,v_*\cdot Y. \tag{7}
+\]
+In particular a sequence of these bad pairs with $\lambda\to0$ has a limiting
+pair with $X,Y$ in one original cone after passing to a subsequence. Throughout,
+the number of labels is finite, so the label can be fixed along the subsequence.
+\partpage{A. Exceptional points}
+\hd{Appendix A \quad The two exceptional-point cases}
+\subhd{Absence of $x_0$}
+Take $k=0$, $\tau=\epsilon^2$, $\lambda=\epsilon^3$. For a bad mixed pair,
+the upper point lies in the closed remainder, so
+$w+\epsilon^2|b|\le r(1+2\epsilon^4)$. Divide (7) by $-z>0$ to obtain
+\[
+ |b|+\epsilon\,v_*\cdot Y\le2r\epsilon^2,\qquad
+ v_*\cdot Y\le 2r\epsilon.
+\]
+If bad pairs existed for arbitrarily small $\epsilon>0$, a limit would have
+$z\le0$, $w\le r$, $b=0$ and $v_*\cdot Y\le0$. The limiting horizontal vectors
+belong to one cone, so $G\le0$ by (2). If $w<r$, both heights are strictly below
+$r$ and Section 3 gives $G>0$. Thus $w=r$. Substituting in (3) now forces
+$t=0$, $d_y=0$, and (1) and (2) give $d_x=-\alpha-rz$. This is a low--high
+pair. Its projections are nonzero by the absence of $x_0$ and $b=0$. This
+contradicts (6). Choose one sufficiently small $\epsilon$ for all labels.
+
+\subhd{Presence of $x_0$}
+Choose the first cone and its unit vector $k$ as in Section 4. Fix $\tau>0$ so
+small that $2r\tau<s$ and the remainder has no point with
+\[
+ Y\in C_1,\qquad w\ge r,\qquad d_y+z_0(w-r)=0 .
+\]
+The limiting contradiction in Section 4 uses only $y$ and the displayed equality. Let $A$ denote this compact
+remainder. Whenever $z\le0$ and $X=0$, a point of $A$ is strictly short of
+every other point of $A$ with nonpositive height, and of every point of $A$ with
+$Y\in C_1$. Indeed the horizontal product vanishes. For $w<r$ the scalar gap
+is positive, and for $w\ge r$ equality forces the forbidden last equation above.
+
+By compactness choose $\ell>0$ so these two strict comparisons still hold for
+all $x\in A$ with $z\le0$ and $\norm X\le\ell$. Place this entire closed band
+in the first class. For the sheared lower half require $\norm X\ge\ell$ in every
+class. The upper half is unchanged. The band is safe against itself and all other
+members of the first class, independently of the shear. Indeed every such
+member either has nonpositive height or has $Y\in C_1$. On the overlap $z=0$
+a lower point with $\norm X<\ell$ may also be tested by the unchanged upper
+rule. This does not affect mixed pairs, whose lower point has $z<0$.
+
+For the remaining mixed pairs $G\ge0$. Use (3) for $w\le r$ and the axial
+comparison of Section 4 for $w\ge r$. Thus (7) forces $v_*\cdot Y\le0$.
+If $\lambda\downarrow0$ along bad pairs, a limit has $G=0$ in one cone.
+The case $w<r$ is impossible. For $w>r$ the axial comparison forces $X=0$,
+contrary to $\norm X\ge\ell$. At $w=r$ we have (5), with $X\ne0$ by the band
+and $Y\ne0$ since the primary contacts were strictly removed. This contradicts (6).
+
+Choose one sufficiently small positive $\lambda$. All classes are compact unions
+of the two closed halves and, for the first label, the extra band. This proves the
+full $N_{d-2}+2$ assertion and hence the theorem for arbitrary closed cells. \proofend
+\partpage{B. Lean formalization}
+\hd{Appendix B \quad Formal verification}
+The file \texttt{Borsuk47.lean} gives the argument in Lean 4.19.0 with Mathlib
+v4.19.0. The dimension-eight theorem, \texttt{Borsuk47.borsuk8}, applies to every bounded
+$S\subseteq\R^8$ with positive metric diameter. It produces a function
+$c:\R^8\to\{0,\ldots,46\}$ such that
+\[
+ \operatorname{diam}\{x\in S:c(x)=i\}<\operatorname{diam}S\qquad(0\le i<47).
+\]
+The formal statement uses Euclidean space, including its Euclidean norm. Empty
+fibers have diameter zero. There is no finiteness, closedness, or sphere hypothesis
+on $S$. The claim $b(8)\le47$ leaves the nine-part question unresolved.
+
+\subhd{A direct certificate of contact support}
+For Section 1, Lean uses the following variant. Lift each point $x$ of the compact
+closure to $(x,\norm x^2)$. On the convex hull of these lifts maximize
+$g(c,u)=u-\norm c^2$. The hull is compact by Carath\'eodory, padding the
+weights with zeros to use a single compact parameter set. For $b=g(c,u)$ at a
+maximum and $0<t<1$, mixing in any lift gives
+\[
+ b\ge (1-t)b+t(1-t)\norm{x-c}^2.
+\]
+Hence $\norm{x-c}^2\le b$. In a positive convex representation of $(c,u)$,
+the weighted mean of $\norm{x-c}^2$ equals $b$. Every supporting point is
+therefore a contact. Their mean is $c$. Moving to any other center $d$ raises
+that mean squared distance to $b+\norm{c-d}^2$, proving minimality.
+
+\subhd{Checking the proof}
+The concrete proof uses the finite-generator rotation from Section 3.
+The general bounds are formalized as \texttt{b\_le\_N\_add\_three} and
+\texttt{contact\_N\_add\_two}. Both minima are attained. The proof of
+\texttt{b8\_le\_47} uses the concrete cells, while \texttt{b8\_via\_N} uses Appendix A.
+
+The namespace \texttt{RayCheck} verifies two integer lists, with 27 rays for a
+signed axis and 51 for a word. Lean checks membership in the real cells and
+transports the lists by signed permutations to every label. The theorem
+\texttt{all\_labels} counts $12\cdot27^2+32\cdot51^2=91\,980$ ordered pairs,
+including $13\,560$ zero products. The proof of nonnegativity works directly
+for all real vectors. Both quartic identities are checked algebraically on closed
+intervals. The supplementary \texttt{GridCheck} verifies the 256 rational intervals.
+
+\texttt{Audit.lean} restates the main claims and prints axiom dependencies.
+\texttt{Replay.lean} rechecks the declarations with Lean's kernel relative to
+the imported libraries. The only axioms used are \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The two Python checks are
+supplementary. No theorem depends on their output.
+
+
+\subhd{The four public statements}
+For $d=5,6,7,8$ the declarations \texttt{borsuk5} through \texttt{borsuk8} have
+the same form with respectively $11,19,35,47$ labels. The client
+\texttt{Audit.lean} checks each statement against the Euclidean metric and
+combines the numerical theorems in \texttt{Borsuk47.four\_bounds}.
+The declarations \texttt{uniform5}, \texttt{uniform6}, \texttt{uniform7} and
+\texttt{uniform47} quantify the gap before the input set. No explicit value of
+the gap is asserted.
+
+\partpage{Comparison and sources}
+\hd{Comparison with earlier constructions}
+The comparison concerns the number of parts required in the worst case.
+The earlier results below are independent of the proof. Their numerical
+values and publication history are outside the Lean statements.
+
+\subhd{Dimensions five and six}
+Tolmachev [2, Theorem 1] uses three contacts to obtain a family of bodies
+described by four parameters. Verified power diagrams give twelve parts in
+dimension five. Here eight orthants in dimension three and three caps give eleven.
+
+For dimension six, Tolmachev [2, Theorem 2] gives $1+30=31$. Pullagurla [3]
+uses 27 integer sites in dimension five and Tolmachev's Proposition 3.3,
+obtaining $1+27=28$. Our two-contact reduction uses the sixteen orthants of
+$\R^4$ and gives $3+16=19$.
+
+\subhd{Dimensions seven and eight}
+In dimension seven, Tolmachev [2, Proposition 5.2 and (5.3)] uses a weighted
+configuration of twelve signed axes and 32 even sign words in $\R^6$.
+The resulting inner products on the sphere can reach $-1/19$.
+His reduction gives $1+44=45$. In our dimension-seven argument the
+remaining space is $\R^5$, so $3+32=35$ suffices.
+
+In dimension eight, Tolmachev obtains $1+2\cdot44=89$. Tanaka [4] splits a
+lens into 78 lower and eight upper regions. His 86 parts satisfy the explicit
+squared diameter bound $(599677/600000)D^2$. We improve the count to 47
+and obtain an existential proportional gap. We do not claim the same factor
+with 47 parts.
+
+Section 5 reuses the label set of [2] with a different assignment.
+For example, for an odd sign pattern the axis test uses a correction of three
+times the smallest absolute coordinate. This makes every same-label inner
+product nonnegative, including all ties. It allows the six-dimensional cover
+to be used directly in the two-contact reduction.
+
+\subhd{Sources}
+{\small\raggedright
+[1] Logan R. Chalmers. \emph{The four-dimensional Borsuk number is five or six}.
+\href{https://arxiv.org/abs/2611.17375}{arXiv:2611.17375} (2026).
+
+[2] Alexander Tolmachev. \emph{Novel upper bounds for Borsuk numbers from
+contact points and spherical partitions}. \href{https://arxiv.org/abs/2611.16775}{arXiv:2611.16775} (2026).
+
+[3] Aditya Reddy Pullagurla. \emph{Explicit upper bounds for Borsuk numbers}
+(short title). Zenodo, version 2, 6 December 2026.
+\href{https://doi.org/10.5281/zenodo.24877819}{doi:10.5281/zenodo.24877819}.
+
+[4] Toru Tanaka. \emph{An 86-Part Borsuk Cover in Eight Dimensions}.
+\href{https://hexagonmath.org/2612.00805v1}{Hexagon 2612.00805v1} (2026).
+\href{https://github.com/truth-mines/borsuk-eight-dimensional-cover-lean}{Lean formalization}
+and \href{https://delphi.science/r/palomar/PALOMAR-2026-12-10-000012}{Palomar verification}.
+}
+
+\smallskip
+{\footnotesize\textbf{Disclosure.} This project used substantial AI assistance for the mathematical
+arguments, exposition and Lean code. Independent review is invited.}
+\end{document}
