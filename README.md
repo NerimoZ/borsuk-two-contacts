@@ -76,3 +76,9 @@ lake env lean -DwarningAsError=true --run Replay.lean .lake/build/lib/lean/Borsu
 The [paper source](two_contacts.tex) builds with `tectonic --untrusted two_contacts.tex`. This produces `two_contacts.pdf`, distributed here as `two-contacts.pdf`. [PROOF.md](PROOF.md) is a shorter account of dimension eight with its own section numbering.
 
 **Disclosure.** The project used substantial AI assistance, including OpenAI Codex, for the mathematics, writing and Lean formalization. Please report issues with a page or declaration name and the commit under review.
+
+## Licenses
+
+The article (PDF and LaTeX) and the original Markdown documentation are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Credit nayun (nerimoz), link to the license and indicate any changes.
+
+The original Lean and Python code is licensed under the [MIT License](LICENSE-MIT.txt). Retain the copyright and permission notices when redistributing the code or substantial portions of it.
